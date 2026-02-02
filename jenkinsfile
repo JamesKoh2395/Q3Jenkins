@@ -1,0 +1,56 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = "simple-web-app"
+        DEPLOY_DIR = "/var/www/html"
+        GIT_REPO = "https://github.com/your-org/simple-web-app.git"
+    }
+
+    stages {
+
+        stage('Checkout Source Code') {
+            steps {
+                git credentialsId: 'github-creds',
+                    url: "${GIT_REPO}",
+                    branch: 'main'
+            }
+        }
+
+        stage('Validate Files') {
+            steps {
+                echo "Validating web application files..."
+                sh '''
+                  test -f index.html
+                  test -d css
+                  test -d js
+                '''
+            }
+        }
+
+        stage('Build (Optional)') {
+            steps {
+                echo "No build needed for static web app"
+            }
+        }
+
+        stage('Deploy to Web Server') {
+            steps {
+                echo "Deploying application..."
+                sh '''
+                  sudo rm -rf ${DEPLOY_DIR}/*
+                  sudo cp -r ./* ${DEPLOY_DIR}/
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ Deployment successful!"
+        }
+        failure {
+            echo "❌ Pipeline failed. Check logs."
+        }
+    }
+}

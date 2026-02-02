@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Web App — CI/CD Demo</title>
+  <meta name="description" content="A simple static web app for Jenkins CI/CD demo." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">⚙️</span>
+        <div class="brand__text">
+          <h1>Simple Web App</h1>
+          <p>Jenkins + GitHub CI/CD Demo</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="themeToggle" class="btn btn--ghost" type="button" aria-pressed="false">
+          Toggle theme
+        </button>
+        <span class="badge" title="This value updates on each deployment build">
+          Deployed: <strong id="deployStamp">—</strong>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Welcome 👋</h2>
+      <p>
+        This is a simple HTML/CSS/JS application designed to demonstrate a CI/CD pipeline.
+        Push changes to GitHub and Jenkins will automatically deploy them.
+      </p>
+
+      <div class="grid">
+        <div class="feature">
+          <h3>✅ CI</h3>
+          <p>Validate structure and run basic checks on every push.</p>
+        </div>
+        <div class="feature">
+          <h3>🚀 CD</h3>
+          <p>Automatically deploy to your web server directory.</p>
+        </div>
+        <div class="feature">
+          <h3>🧾 Evidence</h3>
+          <p>Deployment timestamp and version info to confirm releases.</p>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <h2>Contact form (demo)</h2>
+      <p class="muted">This doesn’t submit anywhere — it demonstrates JS validation.</p>
+
+      <form id="contactForm" class="form" novalidate>
+        <div class="form__row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" />
+          <small class="error" id="errorName"></small>
+        </div>
+
+        <div class="form__row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" />
+          <small class="error" id="errorEmail"></small>
+        </div>
+
+        <div class="form__row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Hello Jenkins..."></textarea>
+          <small class="error" id="errorMessage"></small>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit">Send</button>
+          <button class="btn btn--ghost" type="reset">Reset</button>
+        </div>
+
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Simple Web App</span>
+      <span class="dot">•</span>
+      <span>Version: <strong id="appVersion">1.0.0</strong></span>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
